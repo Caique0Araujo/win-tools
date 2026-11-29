@@ -1,0 +1,235 @@
+﻿<ui:FluentWindow x:Class="WinTools.MainWindow"
+                 xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+                 Title="WinTools" Width="1000" Height="660" MinWidth="860" MinHeight="560"
+                 Icon="pack://application:,,,/Assets/wintools.ico"
+                 ExtendsContentIntoTitleBar="True"
+                 WindowBackdropType="Mica"
+                 WindowCornerPreference="Round"
+                 WindowStartupLocation="CenterScreen">
+    <ui:FluentWindow.Resources>
+        <Style x:Key="Secondary" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+        </Style>
+        <Style x:Key="SectionTitle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Margin" Value="0,20,0,8" />
+        </Style>
+        <Style x:Key="IconTile" TargetType="Border">
+            <Setter Property="Width" Value="40" />
+            <Setter Property="Height" Value="40" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
+        </Style>
+        <Style x:Key="Monitor" TargetType="Border">
+            <Setter Property="Width" Value="104" />
+            <Setter Property="Height" Value="62" />
+            <Setter Property="CornerRadius" Value="4" />
+            <Setter Property="BorderThickness" Value="2" />
+            <Setter Property="BorderBrush" Value="{DynamicResource AccentTextFillColorPrimaryBrush}" />
+        </Style>
+    </ui:FluentWindow.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <ui:TitleBar Title="WinTools" ShowMaximize="False">
+            <ui:TitleBar.Icon>
+                <ui:ImageIcon Source="pack://application:,,,/Assets/wintools.ico" />
+            </ui:TitleBar.Icon>
+        </ui:TitleBar>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="220" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <ListBox x:Name="Nav" Margin="8,0,8,8" SelectedIndex="0" Background="Transparent" BorderThickness="0"
+                     SelectionChanged="Nav_SelectionChanged" AutomationProperties.Name="Navegação">
+                <ListBoxItem>
+                    <StackPanel Orientation="Horizontal">
+                        <ui:SymbolIcon Symbol="Home24" Margin="0,0,12,0" />
+                        <TextBlock Text="Início" VerticalAlignment="Center" />
+                    </StackPanel>
+                </ListBoxItem>
+                <ListBoxItem>
+                    <StackPanel Orientation="Horizontal">
+                        <ui:SymbolIcon Symbol="Settings24" Margin="0,0,12,0" />
+                        <TextBlock Text="Configurações" VerticalAlignment="Center" />
+                    </StackPanel>
+                </ListBoxItem>
+            </ListBox>
+
+            <!-- ===== Início ===== -->
+            <ScrollViewer x:Name="HomePage" Grid.Column="1" VerticalScrollBarVisibility="Auto">
+                <StackPanel Margin="24,8,32,32">
+                    <TextBlock Text="Início" FontSize="28" FontWeight="SemiBold" />
+                    <TextBlock Style="{StaticResource Secondary}" Margin="0,4,0,20"
+                               Text="Um clique, ou um atalho de qualquer lugar do Windows." />
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="16" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Modo de exibição -->
+                        <ui:Card VerticalAlignment="Top" Padding="20">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <Border Style="{StaticResource IconTile}">
+                                        <ui:SymbolIcon Symbol="Desktop24" FontSize="22" Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" />
+                                    </Border>
+                                    <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
+                                        <TextBlock Text="Modo de exibição" FontSize="16" FontWeight="SemiBold" />
+                                        <TextBlock x:Name="ModeLabel" Style="{StaticResource Secondary}" />
+                                    </StackPanel>
+                                </StackPanel>
+
+                                <Border Height="96" Margin="0,18" CornerRadius="6" Background="{DynamicResource SubtleFillColorSecondaryBrush}">
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                        <Border Style="{StaticResource Monitor}">
+                                            <TextBlock Text="1" FontSize="22" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                       Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" />
+                                        </Border>
+                                        <Border x:Name="Monitor2" Style="{StaticResource Monitor}" Margin="10,0,0,0">
+                                            <TextBlock Text="2" FontSize="22" FontWeight="SemiBold" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                       Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" />
+                                        </Border>
+                                    </StackPanel>
+                                </Border>
+
+                                <ui:Button Appearance="Primary" HorizontalAlignment="Stretch" Height="40" Click="ToggleDisplay_Click">
+                                    <StackPanel Orientation="Horizontal">
+                                        <ui:SymbolIcon Symbol="ArrowSwap24" Margin="0,0,10,0" />
+                                        <TextBlock Text="Alternar exibição" FontWeight="SemiBold" />
+                                        <TextBlock x:Name="DisplayHotkeyHint" Margin="10,0,0,0" Opacity="0.7" />
+                                    </StackPanel>
+                                </ui:Button>
+
+                                <Grid Margin="0,8,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="4" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <ui:Button x:Name="SingleButton" Content="Só tela 1" HorizontalAlignment="Stretch" Click="Single_Click" />
+                                    <ui:Button x:Name="ExtendButton" Grid.Column="2" Content="Estender" HorizontalAlignment="Stretch" Click="Extend_Click" />
+                                </Grid>
+                            </StackPanel>
+                        </ui:Card>
+
+                        <!-- Saída de áudio -->
+                        <ui:Card Grid.Column="2" VerticalAlignment="Top" Padding="20">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <Border Style="{StaticResource IconTile}">
+                                        <ui:SymbolIcon Symbol="Speaker224" FontSize="22" Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" />
+                                    </Border>
+                                    <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
+                                        <TextBlock Text="Saída de áudio" FontSize="16" FontWeight="SemiBold" />
+                                        <TextBlock x:Name="CurrentAudio" Style="{StaticResource Secondary}" TextTrimming="CharacterEllipsis" />
+                                    </StackPanel>
+                                </StackPanel>
+
+                                <ItemsControl x:Name="DeviceList" Margin="0,18" AutomationProperties.Name="Dispositivo de saída">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <RadioButton GroupName="AudioOutput" Margin="0,2" Tag="{Binding Id}" Click="Device_Click"
+                                                         IsChecked="{Binding IsDefault, Mode=OneWay}" HorizontalContentAlignment="Stretch">
+                                                <DockPanel>
+                                                    <ui:SymbolIcon DockPanel.Dock="Right" Symbol="Star24" Filled="True" Margin="8,0,0,0"
+                                                                   Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"
+                                                                   ToolTip="Favorito"
+                                                                   Visibility="{Binding IsFavorite, Converter={StaticResource BoolToVisibility}}" />
+                                                    <StackPanel>
+                                                        <TextBlock Text="{Binding Name}" />
+                                                        <TextBlock Text="{Binding Detail}" FontSize="12" Style="{StaticResource Secondary}" TextTrimming="CharacterEllipsis" />
+                                                    </StackPanel>
+                                                </DockPanel>
+                                            </RadioButton>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+
+                                <ui:Button Appearance="Primary" HorizontalAlignment="Stretch" Height="40" Click="ToggleAudio_Click">
+                                    <StackPanel Orientation="Horizontal">
+                                        <ui:SymbolIcon Symbol="ArrowSwap24" Margin="0,0,10,0" />
+                                        <TextBlock Text="Alternar favoritos" FontWeight="SemiBold" />
+                                        <TextBlock x:Name="AudioHotkeyHint" Margin="10,0,0,0" Opacity="0.7" />
+                                    </StackPanel>
+                                </ui:Button>
+                            </StackPanel>
+                        </ui:Card>
+                    </Grid>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- ===== Configurações ===== -->
+            <ScrollViewer x:Name="SettingsPage" Grid.Column="1" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
+                <StackPanel Margin="24,8,32,32">
+                    <TextBlock Text="Configurações" FontSize="28" FontWeight="SemiBold" />
+
+                    <TextBlock Text="Geral" Style="{StaticResource SectionTitle}" />
+                    <ui:CardControl Icon="{ui:SymbolIcon Power24}">
+                        <ui:CardControl.Header>
+                            <StackPanel>
+                                <TextBlock Text="Iniciar com o Windows" />
+                                <TextBlock Text="Abre minimizado na bandeja ao entrar no Windows." FontSize="12" Style="{StaticResource Secondary}" />
+                            </StackPanel>
+                        </ui:CardControl.Header>
+                        <ui:ToggleSwitch x:Name="StartupSwitch" Click="StartupSwitch_Click"
+                                         OnContent="Ativado" OffContent="Desativado"
+                                         AutomationProperties.Name="Iniciar com o Windows" />
+                    </ui:CardControl>
+
+                    <TextBlock Text="Atalhos globais" Style="{StaticResource SectionTitle}" />
+                    <ui:CardControl Icon="{ui:SymbolIcon Keyboard24}" Header="Alternar exibição" Margin="0,0,0,4">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock x:Name="DisplayHotkeyText" VerticalAlignment="Center" Margin="0,0,12,0" FontWeight="SemiBold" />
+                            <ui:Button x:Name="ChangeDisplayHotkey" Content="Alterar" Tag="display" Click="ChangeHotkey_Click" />
+                        </StackPanel>
+                    </ui:CardControl>
+                    <ui:CardControl Icon="{ui:SymbolIcon Keyboard24}" Header="Alternar saída de áudio">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock x:Name="AudioHotkeyText" VerticalAlignment="Center" Margin="0,0,12,0" FontWeight="SemiBold" />
+                            <ui:Button x:Name="ChangeAudioHotkey" Content="Alterar" Tag="audio" Click="ChangeHotkey_Click" />
+                        </StackPanel>
+                    </ui:CardControl>
+                    <TextBlock x:Name="HotkeyError" Margin="0,8,0,0" Visibility="Collapsed"
+                               Foreground="{DynamicResource SystemFillColorCriticalBrush}" />
+
+                    <TextBlock Text="Favoritos de áudio" Style="{StaticResource SectionTitle}" />
+                    <TextBlock Style="{StaticResource Secondary}" Margin="0,0,0,8"
+                               Text="O botão “Alternar favoritos” e o atalho trocam entre estes dois." />
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="8" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <ui:Card Padding="16,12">
+                            <StackPanel>
+                                <Label Content="Favorito 1" Target="{Binding ElementName=Favorite1}" Padding="0,0,0,6" />
+                                <ComboBox x:Name="Favorite1" DisplayMemberPath="Name" SelectedValuePath="Id" SelectionChanged="Favorite_Changed" />
+                            </StackPanel>
+                        </ui:Card>
+                        <ui:Card Grid.Column="2" Padding="16,12">
+                            <StackPanel>
+                                <Label Content="Favorito 2" Target="{Binding ElementName=Favorite2}" Padding="0,0,0,6" />
+                                <ComboBox x:Name="Favorite2" DisplayMemberPath="Name" SelectedValuePath="Id" SelectionChanged="Favorite_Changed" />
+                            </StackPanel>
+                        </ui:Card>
+                    </Grid>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</ui:FluentWindow>

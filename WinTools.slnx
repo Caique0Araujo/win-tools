@@ -1,0 +1,4 @@
+﻿<Solution>
+  <Project Path="WinTools.Tests/WinTools.Tests.csproj" />
+  <Project Path="WinTools/WinTools.csproj" />
+</Solution>
