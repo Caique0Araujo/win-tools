@@ -10,6 +10,7 @@ Feito em WPF (.NET 10) com o visual Fluent do Windows 11: fundo Mica, tema claro
 |---|---|---|
 | **Modo de exibição** | Alterna entre *só a tela 1* e *estender*, como o `Win+P`. | `Ctrl+Alt+D` |
 | **Saída de áudio** | Lista as saídas ativas e troca a padrão com um clique. Também alterna entre dois favoritos (ex.: alto-falante ↔ fone). | `Ctrl+Alt+A` |
+| **Desligar o computador** | Agenda o desligamento para daqui a 1, 2 ou 3 horas, com contagem regressiva e botão de cancelar. Usa o agendador do próprio Windows, então vale mesmo com o WinTools fechado. | — |
 
 A saída de áudio é trocada para todas as funções do Windows (multimídia, console e comunicação), então jogos, música e Discord mudam juntos.
 
@@ -66,6 +67,7 @@ WinTools/
   Tools/
     DisplayTool.cs     SetDisplayConfig (mesma API do Win+P)
     AudioTool.cs       lista saídas (NAudio) e troca a padrão (IPolicyConfig)
+    ShutdownTool.cs    desligamento agendado (shutdown.exe /s /t e /a)
   Infra/
     Hotkeys.cs         atalhos globais (RegisterHotKey)
     AutoStart.cs       iniciar com o Windows (chave Run do usuário)

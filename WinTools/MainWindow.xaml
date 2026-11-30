@@ -169,6 +169,54 @@
                             </StackPanel>
                         </ui:Card>
                     </Grid>
+
+                    <!-- Desligar o computador -->
+                    <ui:Card Margin="0,16,0,0" Padding="20">
+                        <StackPanel>
+                            <DockPanel>
+                                <ui:Button x:Name="CancelShutdownButton" DockPanel.Dock="Right" VerticalAlignment="Center"
+                                           Visibility="Collapsed" Click="CancelShutdown_Click"
+                                           AutomationProperties.Name="Cancelar desligamento">
+                                    <StackPanel Orientation="Horizontal">
+                                        <ui:SymbolIcon Symbol="Dismiss24" Margin="0,0,8,0" />
+                                        <TextBlock Text="Cancelar desligamento" />
+                                    </StackPanel>
+                                </ui:Button>
+                                <Border x:Name="ShutdownIconTile" Style="{StaticResource IconTile}">
+                                    <ui:SymbolIcon x:Name="ShutdownIcon" Symbol="Power24" FontSize="22"
+                                                   Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}" />
+                                </Border>
+                                <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
+                                    <TextBlock Text="Desligar o computador" FontSize="16" FontWeight="SemiBold" />
+                                    <TextBlock x:Name="ShutdownStatus" Style="{StaticResource Secondary}" />
+                                </StackPanel>
+                            </DockPanel>
+
+                            <TextBlock Text="Desligar daqui a:" Style="{StaticResource Secondary}" Margin="0,18,0,8" />
+                            <ItemsControl x:Name="ShutdownPresets" Margin="0,0,-8,0" AutomationProperties.Name="Desligar daqui a">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <UniformGrid Rows="1" />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <ui:Button Tag="{Binding Hours}" Appearance="{Binding Appearance}" Click="SchedulePreset_Click"
+                                                   HorizontalAlignment="Stretch" Height="72" Margin="0,0,8,0"
+                                                   AutomationProperties.Name="{Binding Label}">
+                                            <StackPanel HorizontalAlignment="Center">
+                                                <TextBlock Text="{Binding Label}" FontSize="20" FontWeight="SemiBold" HorizontalAlignment="Center" />
+                                                <TextBlock Text="{Binding Sub}" FontSize="12" Opacity="0.8" HorizontalAlignment="Center" />
+                                            </StackPanel>
+                                        </ui:Button>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+
+                            <TextBlock Margin="0,14,0,0" FontSize="12" Style="{StaticResource Secondary}" TextWrapping="Wrap"
+                                       Text="Usa o agendador do próprio Windows: continua valendo mesmo se o WinTools for fechado. Escolher outro tempo substitui o anterior." />
+                        </StackPanel>
+                    </ui:Card>
                 </StackPanel>
             </ScrollViewer>
 

@@ -45,4 +45,14 @@ public class LogicTests
         Assert.True(Hotkeys.TryParse(text!, out _, out _));
         Assert.Null(Hotkeys.Format(Key.A, ModifierKeys.None));
     }
+
+    [Theory]
+    [InlineData(120, 0, "2h 00min")]   // fresh 2h schedule
+    [InlineData(119, 30, "2h 00min")]  // rounds up, never shows less than what's left
+    [InlineData(119, 0, "1h 59min")]
+    [InlineData(45, 0, "45min")]
+    [InlineData(0, 10, "1min")]
+    [InlineData(-1, 0, "0min")]
+    public void Shutdown_remaining_format(int minutes, int seconds, string expected) =>
+        Assert.Equal(expected, ShutdownTool.FormatRemaining(new TimeSpan(0, minutes, seconds)));
 }

@@ -9,6 +9,7 @@ using Wpf.Ui.Controls;
 namespace WinTools;
 
 public sealed record DeviceRow(string Id, string Name, string Detail, bool IsDefault, bool IsFavorite);
+public sealed record ShutdownPreset(int Hours, string Label, string Sub, ControlAppearance Appearance);
 
 public partial class MainWindow : FluentWindow
 {
@@ -22,6 +23,11 @@ public partial class MainWindow : FluentWindow
         Loaded += (_, _) => SystemThemeWatcher.Watch(this);
         Deactivated += (_, _) => StopCapture();
         IsVisibleChanged += (_, _) => { if (IsVisible) Refresh(); };
+
+        // keeps the shutdown countdown and the "às HH:mm" labels current
+        var clock = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromSeconds(30) };
+        clock.Tick += (_, _) => Refresh();
+        clock.Start();
     }
 
     private void Refresh()
@@ -37,6 +43,20 @@ public partial class MainWindow : FluentWindow
         Monitor2.Opacity = extended ? 1 : 0.3;
         SingleButton.Appearance = extended ? ControlAppearance.Transparent : ControlAppearance.Secondary;
         ExtendButton.Appearance = extended ? ControlAppearance.Secondary : ControlAppearance.Transparent;
+
+        var at = ShutdownTool.ScheduledAt;
+        ShutdownStatus.Text = at is null
+            ? "Nenhum desligamento agendado"
+            : $"Desliga às {at:HH:mm} · faltam {ShutdownTool.FormatRemaining(at.Value - DateTime.Now)}";
+        ShutdownStatus.FontWeight = at is null ? FontWeights.Normal : FontWeights.SemiBold;
+        ShutdownStatus.SetResourceReference(ForegroundProperty, at is null ? "TextFillColorSecondaryBrush" : "AccentTextFillColorPrimaryBrush");
+        ShutdownIconTile.SetResourceReference(BackgroundProperty, at is null ? "SubtleFillColorSecondaryBrush" : "AccentFillColorDefaultBrush");
+        ShutdownIcon.SetResourceReference(ForegroundProperty, at is null ? "AccentTextFillColorPrimaryBrush" : "TextOnAccentFillColorPrimaryBrush");
+        CancelShutdownButton.Visibility = at is null ? Visibility.Collapsed : Visibility.Visible;
+        ShutdownPresets.ItemsSource = ShutdownTool.PresetHours
+            .Select(h => new ShutdownPreset(h, h == 1 ? "1 hora" : $"{h} horas", $"às {DateTime.Now.AddHours(h):HH:mm}",
+                at is not null && ShutdownTool.Hours == h ? ControlAppearance.Primary : ControlAppearance.Secondary))
+            .ToList();
 
         var outputs = app.Audio.Outputs();
         var current = app.Audio.DefaultId();
@@ -73,6 +93,12 @@ public partial class MainWindow : FluentWindow
     private void Single_Click(object sender, RoutedEventArgs e) => App.Me.SetDisplay(extend: false);
     private void Extend_Click(object sender, RoutedEventArgs e) => App.Me.SetDisplay(extend: true);
     private void ToggleAudio_Click(object sender, RoutedEventArgs e) => App.Me.ToggleAudio();
+    private void CancelShutdown_Click(object sender, RoutedEventArgs e) => App.Me.CancelShutdown();
+
+    private void SchedulePreset_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is FrameworkElement { Tag: int hours }) App.Me.ScheduleShutdown(hours);
+    }
 
     private void Device_Click(object sender, RoutedEventArgs e)
     {

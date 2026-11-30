@@ -93,6 +93,20 @@ public partial class App : Application
         Toast($"Saída de áudio: {name}");
     });
 
+    public void ScheduleShutdown(int hours) => Try("agendar o desligamento", () =>
+    {
+        ShutdownTool.Schedule(hours);
+        Toast($"Desligamento agendado para {ShutdownTool.ScheduledAt:HH:mm}");
+        NotifyState(); // no system event tells the hub about this one
+    });
+
+    public void CancelShutdown() => Try("cancelar o desligamento", () =>
+    {
+        ShutdownTool.Cancel();
+        Toast("Desligamento cancelado");
+        NotifyState();
+    });
+
     /// <returns>The shortcuts that could not be registered.</returns>
     public List<string> RegisterHotkeys()
     {
@@ -167,6 +181,16 @@ public partial class App : Application
             item.IsChecked = d.Id == current;
             menu.Items.Add(item);
         }
+        menu.Items.Add(new Separator());
+        var at = ShutdownTool.ScheduledAt;
+        menu.Items.Add(new MenuItem { Header = at is null ? "Desligar daqui a" : $"Desligar · agendado para {at:HH:mm}", IsEnabled = false });
+        foreach (int h in ShutdownTool.PresetHours)
+        {
+            var item = Item(h == 1 ? "1 hora" : $"{h} horas", () => ScheduleShutdown(h), $"às {DateTime.Now.AddHours(h):HH:mm}");
+            item.IsChecked = at is not null && ShutdownTool.Hours == h;
+            menu.Items.Add(item);
+        }
+        if (at is not null) menu.Items.Add(Item("Cancelar desligamento", CancelShutdown));
         menu.Items.Add(new Separator());
         var startup = new MenuItem { Header = "Iniciar com o Windows", IsCheckable = true, IsChecked = AutoStart.IsEnabled };
         startup.Click += (_, _) => { AutoStart.IsEnabled = startup.IsChecked; NotifyState(); };
