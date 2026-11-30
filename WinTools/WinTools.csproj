@@ -12,7 +12,7 @@
     <ApplicationIcon>Assets\wintools.ico</ApplicationIcon>
     <Product>WinTools</Product>
     <!-- single source of the version: the installer reads it from the exe -->
-    <Version>1.0.0</Version>
+    <Version>1.1.0</Version>
   </PropertyGroup>
 
   <ItemGroup>
